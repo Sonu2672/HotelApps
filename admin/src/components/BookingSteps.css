@@ -1,0 +1,55 @@
+.booking-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  background: var(--navy-900);
+  border: 1px solid var(--border-navy);
+  border-radius: var(--radius-md);
+}
+
+.booking-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.35rem;
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.booking-step__circle {
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-navy);
+  background: var(--navy-850);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.8rem;
+}
+
+.booking-step--active {
+  color: var(--gold-400);
+}
+
+.booking-step--active .booking-step__circle {
+  background: var(--gold-500);
+  border-color: var(--gold-500);
+  color: var(--navy-950);
+}
+
+.booking-step--done {
+  color: #86efac;
+}
+
+.booking-step--done .booking-step__circle {
+  background: var(--green-accent);
+  border-color: var(--green-accent);
+  color: #ffffff;
+}

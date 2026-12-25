@@ -1,0 +1,75 @@
+.status-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.timeline-step {
+  display: flex;
+  gap: 0.9rem;
+  min-height: 3.6rem;
+}
+
+.timeline-step__marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 1.75rem;
+  flex-shrink: 0;
+}
+
+.timeline-step__dot {
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 50%;
+  border: 2px solid var(--border-light);
+  background: var(--surface-white);
+  color: var(--surface-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.timeline-step--done .timeline-step__dot {
+  background: var(--success);
+  border-color: var(--success);
+}
+
+.timeline-step--current .timeline-step__dot {
+  box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.18);
+}
+
+.timeline-step__line {
+  width: 2.5px;
+  flex: 1;
+  background: var(--border-light);
+  margin: 0.2rem 0;
+  min-height: 1.6rem;
+}
+
+.timeline-step__line--done {
+  background: var(--success);
+}
+
+.timeline-step__content {
+  padding-top: 0.12rem;
+  padding-bottom: 1.1rem;
+}
+
+.timeline-step__label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.timeline-step--done .timeline-step__label {
+  color: var(--text-dark);
+  font-weight: 700;
+}
+
+.timeline-step__time {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}

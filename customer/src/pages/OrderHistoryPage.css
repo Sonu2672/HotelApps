@@ -1,0 +1,10 @@
+.history-page {
+  flex: 1;
+  padding: 1rem;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}

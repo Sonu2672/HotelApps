@@ -1,0 +1,124 @@
+.menu-page {
+  padding: 0.9rem 0.9rem 5.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  flex: 1;
+}
+
+.menu-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.menu-search__icon {
+  position: absolute;
+  left: 0.9rem;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.menu-search__input {
+  width: 100%;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-pill);
+  background: var(--surface-white);
+  padding: 0.72rem 1rem 0.72rem 2.55rem;
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  box-shadow: var(--shadow-sm);
+}
+
+.category-tabs {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.15rem;
+  scrollbar-width: none;
+}
+
+.category-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.category-tab {
+  border: 1px solid var(--border-light);
+  background: var(--surface-white);
+  color: var(--text-dark);
+  border-radius: var(--radius-pill);
+  padding: 0.45rem 1rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.category-tab--active {
+  background: var(--navy-900);
+  color: var(--text-light);
+  border-color: var(--navy-900);
+}
+
+.menu-filter-note {
+  font-size: 0.78rem;
+  color: var(--success);
+  font-weight: 600;
+}
+
+.menu-filter-note button {
+  background: none;
+  border: none;
+  color: var(--navy-900);
+  text-decoration: underline;
+  font-weight: 700;
+  padding: 0;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+@media (max-width: 22rem) {
+  .menu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.floating-cart-bar {
+  position: fixed;
+  bottom: 0.85rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 1.8rem);
+  max-width: 28.2rem;
+  z-index: 40;
+}
+
+.floating-cart-bar__btn {
+  width: 100%;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--navy-900);
+  color: #ffffff;
+  padding: 0.85rem 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  font-weight: 700;
+  box-shadow: 0 10px 24px rgba(10, 22, 43, 0.35);
+}
+
+.floating-cart-bar__info {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.floating-cart-bar__cta {
+  color: var(--gold-400);
+}
