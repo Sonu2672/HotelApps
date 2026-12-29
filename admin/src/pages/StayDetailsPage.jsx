@@ -27,15 +27,41 @@ function StayDetailsPage() {
   const validate = () => {
     const next = {};
     if (!stayInfo.roomNumber.trim()) next.roomNumber = 'Select a room number.';
+    // if (!stayInfo.checkIn) next.checkIn = 'Check-in date is required.';
+    // if (!stayInfo.checkOut) next.checkOut = 'Check-out date is required.';
+    // if (
+    //   stayInfo.checkIn &&
+    //   stayInfo.checkOut &&
+    //   stayInfo.checkOut < stayInfo.checkIn
+    // ) {
+    //   next.checkOut = 'Check-out cannot be before check-in.';
+    // }
+
     if (!stayInfo.checkIn) next.checkIn = 'Check-in date is required.';
-    if (!stayInfo.checkOut) next.checkOut = 'Check-out date is required.';
-    if (
-      stayInfo.checkIn &&
-      stayInfo.checkOut &&
-      stayInfo.checkOut < stayInfo.checkIn
-    ) {
-      next.checkOut = 'Check-out cannot be before check-in.';
-    }
+if (!stayInfo.checkOut) next.checkOut = 'Check-out date is required.';
+
+const today = new Date().toISOString().split('T')[0];
+
+if (stayInfo.checkIn && stayInfo.checkIn < today) {
+  next.checkIn = 'Check-in date cannot be in the past.';
+}
+
+if (
+  stayInfo.checkIn &&
+  stayInfo.checkOut &&
+  stayInfo.checkOut <= stayInfo.checkIn
+) {
+  next.checkOut = 'Check-out must be after check-in.';
+}
+
+if (
+  stayInfo.checkOut &&
+  stayInfo.checkOut < today
+) {
+  next.checkOut = 'Check-out date cannot be in the past.';
+}
+
+    
     if (!stayInfo.bookingAmount || Number(stayInfo.bookingAmount) <= 0) {
       next.bookingAmount = 'Enter a valid booking amount.';
     }
@@ -122,12 +148,23 @@ function StayDetailsPage() {
 
             <div className="form-field">
               <label htmlFor="checkIn">Check-in Date *</label>
-              <input
+              {/* <input
                 id="checkIn"
                 type="date"
                 value={stayInfo.checkIn}
                 onChange={(e) => updateStay('checkIn', e.target.value)}
-              />
+              /> */}
+
+
+              <input
+  id="checkIn"
+  type="date"
+  min={new Date().toISOString().split('T')[0]}
+  value={stayInfo.checkIn}
+  onChange={(e) => updateStay('checkIn', e.target.value)}
+/>
+
+              
               {errors.checkIn && (
                 <span className="form-error">{errors.checkIn}</span>
               )}
@@ -135,12 +172,25 @@ function StayDetailsPage() {
 
             <div className="form-field">
               <label htmlFor="checkOut">Check-out Date *</label>
-              <input
+              {/* <input
                 id="checkOut"
                 type="date"
                 value={stayInfo.checkOut}
                 onChange={(e) => updateStay('checkOut', e.target.value)}
-              />
+              /> */}
+
+
+              <input
+  id="checkOut"
+  type="date"
+  min={
+    stayInfo.checkIn ||
+    new Date().toISOString().split('T')[0]
+  }
+  value={stayInfo.checkOut}
+  onChange={(e) => updateStay('checkOut', e.target.value)}
+/>
+              
               {errors.checkOut && (
                 <span className="form-error">{errors.checkOut}</span>
               )}
