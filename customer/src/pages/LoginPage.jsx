@@ -57,7 +57,7 @@ function LoginPage() {
               type="button"
               className="google-btn"
               disabled={guestAccessLoading}
-              onClick={handleGoogleLoginClick}
+              onClick={handleGoogleLoginClick}>
 
               <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
                 <path
