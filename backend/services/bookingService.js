@@ -21,15 +21,37 @@ export async function createBookingWithGuestAccess(payload) {
     payment = {},
   } = payload;
 
-  const checkInDate = new Date(checkIn);
-  const checkOutDate = new Date(checkOut);
+  // const checkInDate = new Date(checkIn);
+  // const checkOutDate = new Date(checkOut);
 
-  if (Number.isNaN(checkInDate.getTime()) || Number.isNaN(checkOutDate.getTime())) {
-    throw new AppError('Invalid check-in or check-out date.', 400);
-  }
-  if (checkOutDate <= checkInDate) {
-    throw new AppError('Check-out date must be after check-in date.', 400);
-  }
+  // if (Number.isNaN(checkInDate.getTime()) || Number.isNaN(checkOutDate.getTime())) {
+  //   throw new AppError('Invalid check-in or check-out date.', 400);
+  // }
+  // if (checkOutDate <= checkInDate) {
+  //   throw new AppError('Check-out date must be after check-in date.', 400);
+  // }
+
+  const checkInDate = new Date(checkIn);
+const checkOutDate = new Date(checkOut);
+
+if (
+  Number.isNaN(checkInDate.getTime()) ||
+  Number.isNaN(checkOutDate.getTime())
+) {
+  throw new AppError('Invalid check-in or check-out date.', 400);
+}
+
+const today = new Date();
+today.setHours(0, 0, 0, 0);
+
+if (checkInDate < today) {
+  throw new AppError('Check-in date cannot be in the past.', 400);
+}
+
+if (checkOutDate <= checkInDate) {
+  throw new AppError('Check-out date must be after check-in date.', 400);
+}
+  
 
   // Verify room exists in inventory (create safe error if invalid room)
   const room = await Room.findOne({ roomNo: String(roomNo).trim() });
