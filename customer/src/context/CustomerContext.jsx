@@ -101,7 +101,12 @@ function mapOrderDoc(doc) {
 export function CustomerProvider({ children }) {
   const [user, setUser] = useState(null);
   const [activeBooking, setActiveBooking] = useState(null);
-  const [authLoading, setAuthLoading] = useState(true);
+  // const [authLoading, setAuthLoading] = useState(true);
+  // const [authError, setAuthError] = useState('');
+    const [authLoading, setAuthLoading] = useState(true);
+  const [guestAccessLoading, setGuestAccessLoading] = useState(
+    () => Boolean(new URLSearchParams(window.location.search).get('access'))
+  );
   const [authError, setAuthError] = useState('');
 
   const [menuItems, setMenuItems] = useState([]);
