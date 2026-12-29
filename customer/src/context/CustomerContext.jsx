@@ -159,7 +159,17 @@ export function CustomerProvider({ children }) {
       const params = new URLSearchParams(window.location.search);
       const accessToken = params.get('access');
 
-      if (accessToken) {
+      // if (accessToken) {
+      //   const verified = await customerApi.verifyQrAccess(accessToken);
+      //   setUser(verified.user);
+      //   setActiveBooking(verified.activeBooking);
+      //   // Clean token out of URL bar after establishing httpOnly session cookie
+      //   window.history.replaceState({}, '', window.location.pathname);
+      //   return;
+      // }
+
+            if (accessToken) {
+        setGuestAccessLoading(true);
         const verified = await customerApi.verifyQrAccess(accessToken);
         setUser(verified.user);
         setActiveBooking(verified.activeBooking);
@@ -177,8 +187,12 @@ export function CustomerProvider({ children }) {
       }
       setUser(null);
       setActiveBooking(null);
-    } finally {
+    // } finally {
+    //   setAuthLoading(false);
+    // }
+          } finally {
       setAuthLoading(false);
+      setGuestAccessLoading(false);
     }
   }, []);
 
@@ -368,6 +382,7 @@ export function CustomerProvider({ children }) {
       value={{
         user,
         activeBooking,
+         guestAccessLoading,
         authLoading,
         authError,
         guestInfo,
