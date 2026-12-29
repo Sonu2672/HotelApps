@@ -20,11 +20,23 @@ function BookingQRPage() {
     useAdmin();
   const [copied, setCopied] = useState(false);
 
-  const qrValue =
-    confirmedBooking?.qrUrl ||
-    `http://localhost:5173/?room=${encodeURIComponent(
-      stayInfo.roomNumber || '101'
-    )}`;
+  // const qrValue =
+  //   confirmedBooking?.qrUrl ||
+  //   `http://localhost:5173/?room=${encodeURIComponent(
+  //     stayInfo.roomNumber || '101'
+  //   )}`;
+
+    const qrValue = confirmedBooking?.qrUrl;
+
+  if (!qrValue) {
+    return (
+      <AdminLayout>
+        <div className="demo-note" role="alert">
+          Backend-generated guest QR URL is unavailable. Confirm the booking again.
+        </div>
+      </AdminLayout>
+    );
+  }
 
   const roomLabel = confirmedBooking?.stay?.roomNumber || stayInfo.roomNumber || '101';
   const guestName =
@@ -125,9 +137,8 @@ function BookingQRPage() {
         <div className="demo-note no-print" role="note" style={{ textAlign: 'left' }}>
           <Info size={16} />
           <span>
-            QR is generated dynamically via <code>qrcode.react</code> from
-            temporary frontend state. In the backend phase, this QR will encode
-            a secure server-issued guest access token.
+                       This QR uses the guest access URL returned by the backend for this
+            confirmed booking.
           </span>
         </div>
 
