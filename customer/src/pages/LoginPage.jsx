@@ -2,17 +2,24 @@ import { useSearchParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Info } from 'lucide-react';
 import CustomerLayout from '../layouts/CustomerLayout.jsx';
 import RoyalStayBrand from '../components/RoyalStayBrand.jsx';
+// import { API_URL } from '../services/api.js';
+import { useCustomer } from '../context/CustomerContext.jsx';
 import { API_URL } from '../services/api.js';
 import hotelLobby from '../assets/hotel_lobby.jpg';
 import './LoginPage.css';
 
 function LoginPage() {
   const navigate = useNavigate();
+   const { guestAccessLoading } = useCustomer();
   const [searchParams] = useSearchParams();
   const oauthError = searchParams.get('reason');
 
   // Real backend Passport Google OAuth 2.0 redirect
-  const handleGoogleLoginClick = () => {
+  // const handleGoogleLoginClick = () => {
+  //   window.location.href = `${API_URL}/api/auth/google`;
+  // };
+    const handleGoogleLoginClick = () => {
+    if (guestAccessLoading) return;
     window.location.href = `${API_URL}/api/auth/google`;
   };
 
@@ -41,11 +48,17 @@ function LoginPage() {
               access to order in-room dining securely.
             </p>
 
-            <button
+            {/* <button
               type="button"
               className="google-btn"
               onClick={handleGoogleLoginClick}
-            >
+            > */}
+            <button
+              type="button"
+              className="google-btn"
+              disabled={guestAccessLoading}
+              onClick={handleGoogleLoginClick}
+
               <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
                 <path
                   fill="#4285F4"
