@@ -12,7 +12,7 @@ import OrderHistoryPage from '../pages/OrderHistoryPage.jsx';
 import BillPage from '../pages/BillPage.jsx';
 import FeedbackPage from '../pages/FeedbackPage.jsx';
 import ProfilePage from '../pages/ProfilePage.jsx';
-
+import QrScannerPage from './pages/QrScannerPage.jsx';
 function AppRoutes() {
   return (
     <Routes>
