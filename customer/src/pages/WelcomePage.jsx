@@ -4,6 +4,7 @@ import CustomerLayout from '../layouts/CustomerLayout.jsx';
 import RoyalStayBrand from '../components/RoyalStayBrand.jsx';
 import hotelLobby from '../assets/hotel_lobby.jpg';
 import './WelcomePage.css';
+import QrScannerPage from './pages/QrScannerPage.jsx';
 
 function WelcomePage() {
   const navigate = useNavigate();
@@ -33,15 +34,16 @@ function WelcomePage() {
             >
               <QrCode size={22} />
               <span>Scan Menu QR</span>
+             
             </button>
 
-            <button
+            {/* <button
               type="button"
               className="welcome-hero__login-link"
               onClick={() => navigate('/login')}
             >
               Continue with Google
-            </button>
+            </button> */}
 
             <div className="welcome-hero__meta">Room Service • Dine-In</div>
           </div>
