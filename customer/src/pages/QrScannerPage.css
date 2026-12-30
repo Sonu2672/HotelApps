@@ -1,0 +1,51 @@
+.qr-scanner-page {
+  min-height: 100vh;
+  padding: 2vw;
+  background: #111;
+  color: white;
+}
+
+.qr-scanner-page__back {
+  display: flex;
+  align-items: center;
+  gap: 0.5vw;
+  background: transparent;
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.qr-scanner-page__content {
+  width: min(90vw, 500px);
+  margin: 4vw auto;
+  text-align: center;
+}
+
+.qr-scanner-page__content h1 {
+  margin: 1vw 0 0.5vw;
+}
+
+.qr-scanner-page__content p {
+  margin-bottom: 2vw;
+}
+
+.qr-scanner-page__reader {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 1vw;
+}
+
+.qr-scanner-page__status {
+  margin-top: 1.5vw;
+}
+
+.qr-scanner-page__error {
+  margin-top: 1.5vw;
+  padding: 1vw;
+  border-radius: 0.5vw;
+  background: #5c1f1f;
+  color: #ffb3b3;
+}
