@@ -51,7 +51,7 @@ function QrScannerPage() {
               }
 
               const response = await fetch(
-                `${import.meta.env.VITE_API_URL}/api/bookings/verify-qr`,
+                `${import.meta.env.VITE_API_URL}/api/bookings/access/verify`,
                 {
                   method: 'POST',
                   headers: {
