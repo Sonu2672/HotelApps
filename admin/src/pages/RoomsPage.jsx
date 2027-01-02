@@ -137,18 +137,7 @@ function RoomsPage() {
               <button
                 type="button"
                 className="btn btn--outline btn--full"
-                /* onClick={() => {
-                  setStayInfo((prev) => ({
-                    ...prev,
-                    roomNumber: room.number,
-                    roomType: room.type,
-                  }));
-                  navigate(
-                    room.status === 'Occupied'
-                      ? '/admin/booking/qr'
-                      : '/admin/booking'
-                  );
-                }} */
+         
 
                   onClick={async () => {
   if (room.status === 'Occupied') {
