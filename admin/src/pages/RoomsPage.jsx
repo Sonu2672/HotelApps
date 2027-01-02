@@ -137,7 +137,7 @@ function RoomsPage() {
               <button
                 type="button"
                 className="btn btn--outline btn--full"
-                onClick={() => {
+                {/* onClick={() => {
                   setStayInfo((prev) => ({
                     ...prev,
                     roomNumber: room.number,
@@ -148,7 +148,35 @@ function RoomsPage() {
                       ? '/admin/booking/qr'
                       : '/admin/booking'
                   );
-                }}
+                }} */}
+
+                  onClick={async () => {
+  if (room.status === 'Occupied') {
+    try {
+      setStayInfo((prev) => ({
+        ...prev,
+        roomNumber: room.number,
+        roomType: room.type,
+      }));
+
+      await reissueBookingQr(room.bookingId);
+
+      navigate('/admin/booking/qr');
+    } catch (error) {
+      console.error('Failed to load room QR:', error);
+    }
+
+    return;
+  }
+
+  setStayInfo((prev) => ({
+    ...prev,
+    roomNumber: room.number,
+    roomType: room.type,
+  }));
+
+  navigate('/admin/booking');
+}}
               >
                 {room.status === 'Occupied' ? (
                   <>
