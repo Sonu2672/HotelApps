@@ -6,6 +6,64 @@ import { AppError } from '../utils/apiResponse.js';
 import { generatePrefixedId } from '../utils/generateId.js';
 import { buildGuestQrPayload } from './guestAccessService.js';
 
+
+
+export async function reissueGuestQrForBooking(bookingId) {
+  const booking = await Booking.findOne({
+    bookingId,
+    isActive: true,
+    bookingStatus: { $in: ['CONFIRMED', 'CHECKED_IN'] },
+  }).populate(
+    'userId',
+    'firstName lastName email mobileNumber guestId'
+  );
+
+  if (!booking) {
+    throw new AppError('Active booking not found.', 404);
+  }
+
+  const checkOutDate = new Date(booking.checkOut);
+
+  if (Number.isNaN(checkOutDate.getTime())) {
+    throw new AppError('Booking check-out date is invalid.', 400);
+  }
+
+  const qrPayload = buildGuestQrPayload(
+    booking.roomNo,
+    checkOutDate
+  );
+
+  booking.guestAccessTokenHash = qrPayload.tokenHash;
+  booking.guestAccessExpiresAt = qrPayload.expiresAt;
+
+  await booking.save();
+
+  return {
+    booking: {
+      bookingId: booking.bookingId,
+      guestId: booking.guestId,
+      roomNo: booking.roomNo,
+      roomType: booking.roomType,
+      checkIn: booking.checkIn,
+      checkOut: booking.checkOut,
+      numberOfGuests: booking.numberOfGuests,
+      bookingAmount: booking.bookingAmount,
+      payment: booking.payment,
+      bookingStatus: booking.bookingStatus,
+      paymentStatus: booking.paymentStatus,
+      isActive: booking.isActive,
+      createdAt: booking.createdAt,
+    },
+    guest: booking.userId?.toSafeJSON
+      ? booking.userId.toSafeJSON()
+      : booking.userId,
+    qrUrl: qrPayload.qrUrl,
+    guestAccessExpiresAt: qrPayload.expiresAt,
+  };
+}
+//
+
+
 export async function createBookingWithGuestAccess(payload) {
   const {
     firstName,
