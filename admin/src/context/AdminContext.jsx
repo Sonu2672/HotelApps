@@ -160,6 +160,8 @@ export function AdminProvider({ children }) {
       },
     };
 
+    
+
     const result = await adminApi.createBooking(payload);
 
     const record = {
@@ -182,6 +184,53 @@ export function AdminProvider({ children }) {
     await loadDashboard();
     return record;
   };
+
+
+  // 
+
+
+const reissueBookingQr = async (bookingId) => {
+  const result = await adminApi.reissueBookingQr(bookingId);
+
+  console.log('REISSUE QR RESULT:', result);
+
+  const record = {
+    reference: result.booking.bookingId,
+    guestId: result.booking.guestId,
+    qrUrl: result.qrUrl,
+    guest: result.guest,
+    stay: {
+      roomNumber: result.booking.roomNo,
+      roomType: result.booking.roomType,
+      checkIn: result.booking.checkIn,
+      checkOut: result.booking.checkOut,
+      guests: result.booking.numberOfGuests,
+    },
+    payment: result.booking.payment,
+    confirmedAt: new Date(
+      result.booking.createdAt
+    ).toLocaleString(),
+  };
+
+  console.log('QR RECORD:', record);
+
+  setConfirmedBooking(record);
+
+  return record;
+};
+
+
+
+
+
+
+
+
+
+
+
+
+  
 
   const resetBookingFlow = () => {
     setGuestInfo(DEFAULT_GUEST);
