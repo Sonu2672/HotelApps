@@ -1,11 +1,21 @@
 import { Router } from 'express';
 import { body } from 'express-validator';
+// import {
+//   createBooking,
+//   getBookingById,
+//   listBookings,
+//   verifyQrAccess,
+// } from '../controllers/bookingController.js';
+
 import {
   createBooking,
   getBookingById,
   listBookings,
   verifyQrAccess,
+  reissueBookingQr,
 } from '../controllers/bookingController.js';
+
+
 import { requireAuth } from '../middleware/authMiddleware.js';
 import { requireRole } from '../middleware/roleMiddleware.js';
 import { handleValidation } from '../middleware/validationMiddleware.js';
