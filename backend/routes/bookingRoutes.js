@@ -54,7 +54,22 @@ router.post(
   createBooking
 );
 
+// router.get('/', requireAuth, requireRole('admin'), listBookings);
+// router.get('/:bookingId', requireAuth, requireRole('admin'), getBookingById);
+
+
 router.get('/', requireAuth, requireRole('admin'), listBookings);
+
+router.post(
+  '/:bookingId/reissue-qr',
+  requireAuth,
+  requireRole('admin'),
+  reissueBookingQr
+);
+
 router.get('/:bookingId', requireAuth, requireRole('admin'), getBookingById);
+
+
+
 
 export default router;
