@@ -6,7 +6,14 @@ import { useAdmin } from '../context/AdminContext.jsx';
 
 function RoomsPage() {
   const navigate = useNavigate();
-  const { rooms, addRoom, setStayInfo } = useAdmin();
+  // const { rooms, addRoom, setStayInfo } = useAdmin();
+
+  const {
+  rooms,
+  addRoom,
+  setStayInfo,
+  reissueBookingQr,
+} = useAdmin();
   const [showAdd, setShowAdd] = useState(false);
   const [number, setNumber] = useState('');
   const [type, setType] = useState('Deluxe Room');
