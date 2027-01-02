@@ -249,32 +249,60 @@ const reissueBookingQr = async (bookingId) => {
   };
 
   return (
+    // <AdminContext.Provider
+    //   value={{
+    //     user,
+    //     authLoading,
+    //     login,
+    //     logout,
+    //     guestInfo,
+    //     setGuestInfo,
+    //     stayInfo,
+    //     setStayInfo,
+    //     paymentInfo,
+    //     setPaymentInfo,
+    //     confirmedBooking,
+    //     confirmBooking,
+    //     resetBookingFlow,
+    //     metrics,
+    //     rooms,
+    //     addRoom,
+    //     kitchenOrders: orders.slice(0, 3),
+    //     recentOrders: orders.slice(0, 6),
+    //     charts,
+    //     dashboardLoading,
+    //     dashboardError,
+    //     loadDashboard,
+    //   }}
+    // >
+
     <AdminContext.Provider
-      value={{
-        user,
-        authLoading,
-        login,
-        logout,
-        guestInfo,
-        setGuestInfo,
-        stayInfo,
-        setStayInfo,
-        paymentInfo,
-        setPaymentInfo,
-        confirmedBooking,
-        confirmBooking,
-        resetBookingFlow,
-        metrics,
-        rooms,
-        addRoom,
-        kitchenOrders: orders.slice(0, 3),
-        recentOrders: orders.slice(0, 6),
-        charts,
-        dashboardLoading,
-        dashboardError,
-        loadDashboard,
-      }}
-    >
+  value={{
+    user,
+    authLoading,
+    login,
+    logout,
+    guestInfo,
+    setGuestInfo,
+    stayInfo,
+    setStayInfo,
+    paymentInfo,
+    setPaymentInfo,
+    confirmedBooking,
+    confirmBooking,
+    reissueBookingQr,
+    resetBookingFlow,
+    metrics,
+    rooms,
+    addRoom,
+    kitchenOrders: orders.slice(0, 3),
+    recentOrders: orders.slice(0, 6),
+    charts,
+    dashboardLoading,
+    dashboardError,
+    loadDashboard,
+  }}
+>
       {children}
     </AdminContext.Provider>
   );
