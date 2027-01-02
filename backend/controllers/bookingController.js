@@ -1,5 +1,10 @@
 import Booking from '../models/Booking.js';
-import { createBookingWithGuestAccess } from '../services/bookingService.js';
+// import { createBookingWithGuestAccess } from '../services/bookingService.js';
+import {
+  createBookingWithGuestAccess,
+  reissueGuestQrForBooking,
+} from '../services/bookingService.js';
+
 import {
   signGuestAccessCookiePayload,
   verifyGuestAccessToken,
@@ -7,6 +12,27 @@ import {
 import { signAuthToken } from '../middleware/authMiddleware.js';
 import { setAuthCookie, setGuestAccessCookie } from '../utils/cookies.js';
 import { AppError, sendSuccess } from '../utils/apiResponse.js';
+
+
+export async function reissueBookingQr(req, res, next) {
+  try {
+    const result = await reissueGuestQrForBooking(
+      req.params.bookingId
+    );
+
+    return sendSuccess(
+      res,
+      result,
+      200,
+      'Guest QR regenerated successfully.'
+    );
+  } catch (err) {
+    return next(err);
+  }
+}
+
+
+
 
 export async function createBooking(req, res, next) {
   try {
