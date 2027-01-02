@@ -30,8 +30,10 @@ function AppRoutes() {
       <Route path="/bill/:id" element={<BillPage />} />
       <Route path="/feedback" element={<FeedbackPage />} />
       <Route path="/profile" element={<ProfilePage />} />
-      <Route path="*" element={<Navigate to="/" replace />} />
+      {/* <Route path="*" element={<Navigate to="/" replace />} /> */}
        <Route path="/qr-scanner" element={<QrScannerPage />} />
+
+       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }
